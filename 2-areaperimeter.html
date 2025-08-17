@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rectangle Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #d1f7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    input, button {
+      margin: 8px;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e63946;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <h2 style="color:#ff6b6b;">AREA/PERIMETER CALCULATOR</h2>
+    <input type="number" id="l" placeholder="Length"><br>
+    <input type="number" id="b" placeholder="Breadth"><br>
+    <button onclick="calc('area')">Area</button>
+    <button onclick="calc('peri')">Perimeter</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calc(op){
+      let l = parseFloat(document.getElementById("l").value);
+      let b = parseFloat(document.getElementById("b").value);
+      if(isNaN(l) || isNaN(b)){
+        document.getElementById("result").innerText = "Enter both values!";
+        return;
+      }
+      let r = (op=="area") ? l*b : 2*(l+b);
+      document.getElementById("result").innerText = "Result: " + r;
+    }
+  </script>
+</body>
+</html>

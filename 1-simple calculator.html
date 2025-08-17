@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #d1f7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    input, button {
+      margin: 8px;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e63946;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <h2 style="color:#ff6b6b;">SIMPLE CALCULATOR</h2>
+    <input type="number" id="a" placeholder="First number"><br>
+    <input type="number" id="b" placeholder="Second number"><br>
+    <button onclick="calc('+')">+</button>
+    <button onclick="calc('-')">-</button>
+    <button onclick="calc('*')">*</button>
+    <button onclick="calc('/')">/</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calc(op){
+      let a = parseFloat(document.getElementById("a").value);
+      let b = parseFloat(document.getElementById("b").value);
+      if(isNaN(a) || isNaN(b)) {
+        document.getElementById("result").innerText = "Enter both numbers!";
+        return;
+      }
+      let res = (op=='+')?a+b:(op=='-')?a-b:(op=='*')?a*b:(b!=0?a/b:"Cannot divide by 0");
+      document.getElementById("result").innerText = "Result: " + res;
+    }
+  </script>
+</body>
+</html>
+
+    

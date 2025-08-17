@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cylinder Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #d1f7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    input, button {
+      margin: 8px;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e63946;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <h2 style="color:#ff6b6b;">Cylinder Calculator</h2>
+    <input type="number" id="r" placeholder="Radius"><br>
+    <input type="number" id="h" placeholder="Height"><br>
+    <button onclick="calc('csa')">CSA</button>
+    <button onclick="calc('tsa')">TSA</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calc(op){
+      let r = parseFloat(document.getElementById("r").value);
+      let h = parseFloat(document.getElementById("h").value);
+      if(isNaN(r) || isNaN(h)){
+        document.getElementById("result").innerText = "Enter both values!";
+        return;
+      }
+      let res = (op=="csa") ? 2*3.14*r*h : 2*3.14*r*(h+r);
+      document.getElementById("result").innerText = "Result: " + res;
+    }
+  </script>
+</body>
+</html>
